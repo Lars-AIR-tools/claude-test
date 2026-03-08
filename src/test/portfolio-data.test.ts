@@ -9,6 +9,7 @@ import {
   blogData,
   navLinks,
 } from "@/data/portfolio";
+import { blogPosts } from "@/data/blog-posts";
 
 describe("Portfolio data", () => {
   it("has a valid site config", () => {
@@ -76,7 +77,54 @@ describe("Portfolio data", () => {
     blogData.forEach((post) => {
       expect(post.title).toBeTruthy();
       expect(post.slug).toBeTruthy();
-      expect(post.readTime).toBeTruthy();
+      expect(post.readTime).toMatch(/\d+ min read/);
+      expect(post.excerpt).toBeTruthy();
+      expect(post.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(post.tags.length).toBeGreaterThan(0);
+    });
+  });
+
+  it("has unique blog post slugs", () => {
+    const slugs = blogData.map((p) => p.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+  });
+
+  it("has full content for every blog post", () => {
+    expect(blogPosts.length).toBeGreaterThan(0);
+    blogPosts.forEach((post) => {
+      expect(post.content.length).toBeGreaterThan(5);
+      expect(post.title).toBeTruthy();
+      expect(post.slug).toBeTruthy();
+    });
+  });
+
+  it("blogData is derived from blogPosts with matching fields", () => {
+    expect(blogData.length).toBe(blogPosts.length);
+    blogData.forEach((summary, i) => {
+      const full = blogPosts[i];
+      expect(summary.slug).toBe(full.slug);
+      expect(summary.title).toBe(full.title);
+      expect(summary.date).toBe(full.date);
+      expect(summary.readTime).toBe(full.readTime);
+      expect(summary.excerpt).toBe(full.excerpt);
+      expect(summary.tags).toEqual(full.tags);
+    });
+  });
+
+  it("has valid content block types in blog posts", () => {
+    const validTypes = [
+      "paragraph",
+      "heading",
+      "code",
+      "terminal",
+      "callout",
+      "blockquote",
+      "list",
+    ];
+    blogPosts.forEach((post) => {
+      post.content.forEach((block) => {
+        expect(validTypes).toContain(block.type);
+      });
     });
   });
 

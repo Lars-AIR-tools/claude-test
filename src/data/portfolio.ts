@@ -288,35 +288,19 @@ export type BlogPost = {
   slug: string;
 };
 
-export const blogData: BlogPost[] = [
-  {
-    title: "Breaking Down a Real-World SQL Injection Chain",
-    excerpt:
-      "A walkthrough of discovering and exploiting a multi-step SQL injection vulnerability during a recent pentest engagement.",
-    tags: ["Web Security", "SQL Injection", "Penetration Testing"],
-    readTime: "8 min read",
-    date: "2024-12-15",
-    slug: "sql-injection-chain",
-  },
-  {
-    title: "Building Zero-Trust Architecture from Scratch",
-    excerpt:
-      "How we migrated from a traditional perimeter-based security model to a fully zero-trust architecture.",
-    tags: ["Architecture", "Zero Trust", "Cloud Security"],
-    readTime: "12 min read",
-    date: "2024-11-20",
-    slug: "zero-trust-architecture",
-  },
-  {
-    title: "Rust for Security Tools: A Practical Guide",
-    excerpt:
-      "Why Rust is becoming the go-to language for security tooling and how to get started building your own.",
-    tags: ["Rust", "Security Tools", "Programming"],
-    readTime: "10 min read",
-    date: "2024-10-08",
-    slug: "rust-security-tools",
-  },
-];
+import { blogPosts } from "./blog-posts";
+export { blogPosts } from "./blog-posts";
+
+export const blogData: BlogPost[] = blogPosts.map(
+  ({ title, excerpt, tags, readTime, date, slug }) => ({
+    title,
+    excerpt,
+    tags,
+    readTime,
+    date,
+    slug,
+  })
+);
 
 export const navLinks = [
   { href: "#about", label: "About" },
