@@ -36,6 +36,13 @@ yarn-error.log*
 # vercel
 .vercel
 
+# firebase
+firebase-debug.log
+.firebase/
+
+# verification
+.claude-verified
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
