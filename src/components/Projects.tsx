@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import ScrollReveal from "./ScrollReveal";
 import { projectsData, type Project } from "@/data/portfolio";
@@ -15,63 +16,47 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.95 }}
       transition={{ duration: 0.3, delay: index * 0.05 }}
-      className="group relative overflow-hidden rounded-xl border border-white/10 bg-white/5 backdrop-blur-sm transition-all duration-300 hover:border-cyan-400/30 hover:shadow-[0_0_30px_rgba(0,255,170,0.1)]"
     >
-      {/* Image area */}
-      <div className="flex h-48 items-center justify-center bg-gradient-to-br from-cyan-400/5 to-magenta-500/5 transition-transform duration-300 group-hover:scale-[1.02]">
-        <span className="font-mono text-3xl text-cyan-400/50">
-          {project.title[0]}
-        </span>
-      </div>
-
-      {project.featured && (
-        <div className="absolute right-3 top-3 rounded-full bg-cyan-400/20 px-2 py-0.5 font-mono text-[10px] text-cyan-400 ring-1 ring-cyan-400/30">
-          Featured
-        </div>
-      )}
-
-      <div className="p-5">
-        <h3 className="mb-2 font-mono text-lg font-semibold text-white">
-          {project.title}
-        </h3>
-        <p className="mb-4 text-sm text-gray-400">{project.description}</p>
-
-        {/* Tags */}
-        <div className="mb-4 flex flex-wrap gap-2">
-          {project.tags.map((tag) => (
-            <span
-              key={tag}
-              className="rounded-full bg-white/10 px-2 py-0.5 font-mono text-[10px] text-gray-300"
-            >
-              {tag}
-            </span>
-          ))}
+      <Link
+        href={`/projects/${project.id}`}
+        className="group relative block overflow-hidden rounded-xl border border-white/10 bg-white/5 backdrop-blur-sm transition-all duration-300 hover:border-cyan-400/30 hover:shadow-[0_0_30px_rgba(0,255,170,0.1)]"
+      >
+        {/* Image area */}
+        <div className="flex h-48 items-center justify-center bg-gradient-to-br from-cyan-400/5 to-magenta-500/5 transition-transform duration-300 group-hover:scale-[1.02]">
+          <span className="font-mono text-3xl text-cyan-400/50">
+            {project.title[0]}
+          </span>
         </div>
 
-        {/* Links */}
-        <div className="flex gap-4">
-          {project.liveUrl && (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-mono text-xs text-cyan-400 transition-colors hover:text-cyan-300"
-            >
-              Live Demo &rarr;
-            </a>
-          )}
-          {project.githubUrl && (
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-mono text-xs text-gray-400 transition-colors hover:text-white"
-            >
-              GitHub &rarr;
-            </a>
-          )}
+        {project.featured && (
+          <div className="absolute right-3 top-3 rounded-full bg-cyan-400/20 px-2 py-0.5 font-mono text-[10px] text-cyan-400 ring-1 ring-cyan-400/30">
+            Featured
+          </div>
+        )}
+
+        <div className="p-5">
+          <h3 className="mb-2 font-mono text-lg font-semibold text-white transition-colors group-hover:text-cyan-400">
+            {project.title}
+          </h3>
+          <p className="mb-4 text-sm text-gray-400">{project.description}</p>
+
+          {/* Tags */}
+          <div className="mb-4 flex flex-wrap gap-2">
+            {project.tags.map((tag) => (
+              <span
+                key={tag}
+                className="rounded-full bg-white/10 px-2 py-0.5 font-mono text-[10px] text-gray-300"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+
+          <span className="font-mono text-xs text-cyan-400 transition-colors group-hover:text-cyan-300">
+            View Details &rarr;
+          </span>
         </div>
-      </div>
+      </Link>
     </motion.div>
   );
 }
@@ -131,6 +116,18 @@ export default function Projects() {
             ))}
           </AnimatePresence>
         </motion.div>
+
+        {/* View All link */}
+        <ScrollReveal>
+          <div className="mt-12 text-center">
+            <Link
+              href="/projects"
+              className="inline-flex items-center gap-2 rounded-lg bg-white/5 px-6 py-3 font-mono text-sm text-gray-400 ring-1 ring-white/10 transition-all hover:bg-white/10 hover:text-white"
+            >
+              View All Projects &rarr;
+            </Link>
+          </div>
+        </ScrollReveal>
       </div>
     </section>
   );

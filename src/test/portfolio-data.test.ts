@@ -10,6 +10,7 @@ import {
   navLinks,
 } from "@/data/portfolio";
 import { blogPosts } from "@/data/blog-posts";
+import { projectContents, getProjectContent } from "@/data/project-content";
 
 describe("Portfolio data", () => {
   it("has a valid site config", () => {
@@ -128,11 +129,48 @@ describe("Portfolio data", () => {
     });
   });
 
-  it("has nav links matching section IDs", () => {
+  it("has nav links with valid hrefs", () => {
     expect(navLinks.length).toBeGreaterThan(0);
     navLinks.forEach((link) => {
-      expect(link.href).toMatch(/^#/);
+      expect(link.href).toMatch(/^(#|\/)/);
       expect(link.label).toBeTruthy();
+    });
+  });
+
+  it("has project content for every project", () => {
+    expect(projectContents.length).toBe(projectsData.length);
+    projectsData.forEach((project) => {
+      const content = getProjectContent(project.id);
+      expect(content).toBeDefined();
+      expect(content!.tagline).toBeTruthy();
+      expect(content!.content.length).toBeGreaterThan(3);
+    });
+  });
+
+  it("has unique project IDs matching content IDs", () => {
+    const projectIds = projectsData.map((p) => p.id);
+    expect(new Set(projectIds).size).toBe(projectIds.length);
+    const contentIds = projectContents.map((c) => c.projectId);
+    expect(new Set(contentIds).size).toBe(contentIds.length);
+    projectIds.forEach((id) => {
+      expect(contentIds).toContain(id);
+    });
+  });
+
+  it("has valid content block types in project content", () => {
+    const validTypes = [
+      "paragraph",
+      "heading",
+      "code",
+      "terminal",
+      "callout",
+      "blockquote",
+      "list",
+    ];
+    projectContents.forEach((pc) => {
+      pc.content.forEach((block) => {
+        expect(validTypes).toContain(block.type);
+      });
     });
   });
 });

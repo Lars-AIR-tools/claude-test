@@ -1,30 +1,35 @@
-# Task: Issue #2 — Add 5 epic full-length blog posts with dedicated blog pages
+# Task: Issue #3 — Dedicated Project Pages with Mockup Screenshots
 
-## Batch 1: Data & Types
-- [x] Create `src/data/blog-posts.ts` with content block types and all 5 blog posts
-- [x] Update `portfolio.ts` BlogPost type and blogData with 5 new posts
+## Batch 1: Data Layer & Shared Components
+- [x] Create `src/data/project-content.ts` with ContentBlock[] for all 6 projects — completed
+- [x] Reuse BlogContent directly as ContentRenderer — completed
 
-## Batch 2: Blog Components
-- [x] Create `src/components/blog/TerminalBlock.tsx` — terminal window styling
-- [x] Create `src/components/blog/CodeBlock.tsx` — syntax-highlighted code blocks
-- [x] Create `src/components/blog/ReadingProgress.tsx` — scroll progress indicator
-- [x] Create `src/components/blog/BlogContent.tsx` — renders content blocks
+## Batch 2: Mockup Screenshot Components
+- [x] SecureVault mockup — encryption dashboard
+- [x] ThreatMap mockup — world map with threat indicators
+- [x] ShellGuard mockup — terminal UI with threat detection
+- [x] CloudFortress mockup — cloud infrastructure dashboard
+- [x] DevFlow mockup — CI/CD pipeline view
+- [x] NetProbe mockup — network scanner results
 
-## Batch 3: Pages & Routing
-- [x] Create `src/app/blog/page.tsx` — blog listing page
-- [x] Create `src/app/blog/[slug]/page.tsx` — individual blog post page with generateStaticParams
-- [x] Create `src/app/blog/[slug]/BlogPostClient.tsx` — client component for blog post
-- [x] Update `src/components/Blog.tsx` — add links to individual posts + "View All" button
+## Batch 3: Project Pages
+- [x] Project detail page (`src/app/projects/[slug]/page.tsx` + `ProjectClient.tsx`)
+- [x] Project listing page (`src/app/projects/page.tsx` + `ProjectsListingClient.tsx`)
 
-## Batch 4: Tests & Quality Gates
-- [x] Update data tests for new blog data structure (5 new tests added)
-- [x] Run quality gates: typecheck → lint → test → build — ALL PASS
+## Batch 4: Navigation & Homepage Integration
+- [x] Fix nav links: Projects → /projects, Blog → /blog
+- [x] Update homepage ProjectCard to link to /projects/[id]
 
-## Batch 5: Verification Agents
+## Batch 5: Testing & Quality
+- [x] Add data validation tests for project content (3 new tests)
+- [x] Fix nav link test for mixed hash/route links
+- [x] Quality gates: typecheck, lint, test (34 pass), build — ALL PASS
+
+## Batch 6: Verification Agents
 - [ ] Code review agent
 - [ ] Security review agent
 - [ ] Test quality agent
 - [ ] Visual verification agent
 
 ## Summary
-Total: 12/16 complete
+Total: 15/19 complete
