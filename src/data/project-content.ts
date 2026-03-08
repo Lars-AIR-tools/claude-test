@@ -338,6 +338,7 @@ Top blocked categories:
 
 import (
 	"context"
+	"fmt"
 	"github.com/aws/aws-sdk-go-v2/service/iam"
 )
 

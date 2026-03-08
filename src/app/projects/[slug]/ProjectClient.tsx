@@ -1,5 +1,6 @@
 "use client";
 
+import { type ComponentType } from "react";
 import Link from "next/link";
 import { projectsData } from "@/data/portfolio";
 import { getProjectContent } from "@/data/project-content";
@@ -13,7 +14,7 @@ import CloudFortressMockup from "@/components/projects/mockups/CloudFortressMock
 import DevFlowMockup from "@/components/projects/mockups/DevFlowMockup";
 import NetProbeMockup from "@/components/projects/mockups/NetProbeMockup";
 
-const mockupComponents: Record<string, React.ComponentType> = {
+const mockupComponents: Record<string, ComponentType> = {
   securevault: SecureVaultMockup,
   threatmap: ThreatMapMockup,
   shellguard: ShellGuardMockup,
